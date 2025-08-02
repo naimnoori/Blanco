@@ -1,0 +1,110 @@
+`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blanco Tattoo</title>
+
+  <!-- Google Fonts: 70 handwritten fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amatic+SC&family=Bad+Script&family=Beth+Ellen&family=Bilbo&family=Bonbon&family=Butterfly+Kids&family=Caveat&family=Cookie&family=Covered+By+Your+Grace&family=Crafty+Girls&family=Damion&family=Dancing+Script&family=Euphoria+Script&family=Fascinate&family=Fredericka+the+Great&family=Gloria+Hallelujah&family=Great+Vibes&family=Handlee&family=Homemade+Apple&family=Indie+Flower&family=Italianno&family=Just+Another+Hand&family=Kaushan+Script&family=Kristi&family=La+Belle+Aurore&family=League+Script&family=Long+Cang&family=Love+Ya+Like+A+Sister&family=Marck+Script&family=Meddon&family=Miss+Fajardose&family=Mr+Dafoe&family=Mr+De+Haviland&family=Neucha&family=Nothing+You+Could+Do&family=Over+the+Rainbow&family=Pacifico&family=Patrick+Hand&family=Petit+Formal+Script&family=Playball&family=Princess+Sofia&family=Qwigley&family=Reenie+Beanie&family=Rock+Salt&family=Rouge+Script&family=Satisfy&family=Schoolbell&family=Shadows+Into+Light&family=Short+Stack&family=Shrikhand&family=Snowburst+One&family=Special+Elite&family=Sue+Ellen+Francisco&family=Sunshiney&family=Swanky+and+Moo+Moo&family=Tangerine&family=The+Girl+Next+Door&family=Tillana&family=Vibur&family+Waiting+for+the+Sunrise&family=Walter+Turncoat&family=Yellowtail&family=Zeyada&display=swap">
+
+  <style>
+    body {
+      background: #fff;
+      color: #000;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    header {
+      font-size: 48px;
+      font-family: 'Pacifico', cursive;
+      margin-bottom: 30px;
+      color: #000;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      font-size: 20px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    select, input[type="range"], button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #preview {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #ddd;
+      min-height: 100px;
+    }
+  </style>
+</head>
+<body>
+  <header>Blanco Tattoo</header>
+  <textarea id="textInput" placeholder="Type your tattoo text..."></textarea><br>
+  <select id="fontSelector"></select>
+  <input type="range" id="fontSize" min="20" max="100" value="40">
+  <button id="downloadBtn">Download as Image</button>
+  <div id="preview"></div>
+
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <script>
+    const fonts = [
+      "Alex Brush", "Amatic SC", "Bad Script", "Beth Ellen", "Bilbo", "Bonbon", "Butterfly Kids", "Caveat", "Cookie",
+      "Covered By Your Grace", "Crafty Girls", "Damion", "Dancing Script", "Euphoria Script", "Fascinate", "Fredericka the Great",
+      "Gloria Hallelujah", "Great Vibes", "Handlee", "Homemade Apple", "Indie Flower", "Italianno", "Just Another Hand",
+      "Kaushan Script", "Kristi", "La Belle Aurore", "League Script", "Long Cang", "Love Ya Like A Sister", "Marck Script",
+      "Meddon", "Miss Fajardose", "Mr Dafoe", "Mr De Haviland", "Neucha", "Nothing You Could Do", "Over the Rainbow",
+      "Pacifico", "Patrick Hand", "Petit Formal Script", "Playball", "Princess Sofia", "Qwigley", "Reenie Beanie",
+      "Rock Salt", "Rouge Script", "Satisfy", "Schoolbell", "Shadows Into Light", "Short Stack", "Shrikhand", "Snowburst One",
+      "Special Elite", "Sue Ellen Francisco", "Sunshiney", "Swanky and Moo Moo", "Tangerine", "The Girl Next Door", "Tillana",
+      "Vibur", "Waiting for the Sunrise", "Walter Turncoat", "Yellowtail", "Zeyada"
+    ];
+
+    const textInput = document.getElementById('textInput');
+    const fontSelector = document.getElementById('fontSelector');
+    const fontSize = document.getElementById('fontSize');
+    const preview = document.getElementById('preview');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    fonts.forEach(font => {
+      const option = document.createElement('option');
+      option.value = '${font}', cursive;
+      option.textContent = font;
+      fontSelector.appendChild(option);
+    });
+
+    function updatePreview() {
+      preview.style.fontFamily = fontSelector.value;
+      preview.style.fontSize = fontSize.value + 'px';
+      preview.textContent = textInput.value;
+    }
+
+    textInput.addEventListener('input', updatePreview);
+    fontSelector.addEventListener('change', updatePreview);
+    fontSize.addEventListener('input', updatePreview);
+
+    downloadBtn.addEventListener('click', () => {
+      html2canvas(preview).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'tattoo-text.png';
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    });
+
+    updatePreview(); // Initial preview
+  </script>
+</body>
+</html>
+`
